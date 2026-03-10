@@ -1,0 +1,37 @@
+package com.priyanshi.jpaCRUD.service;
+
+import com.priyanshi.jpaCRUD.entity.Student;
+import com.priyanshi.jpaCRUD.repository.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Optional;
+
+@Service
+public class ServiceImpl implements StudentService{
+
+    @Autowired
+    StudentRepository studentRepository;
+
+    @Override
+    public boolean addStudent(Student stu) {
+        boolean status=false;
+
+        try{
+            studentRepository.save(stu);
+            status=true;
+        }
+        catch(Exception e){
+            e.printStackTrace();
+            status=false;
+        }
+
+        return status;
+    }
+
+    public Student getStudentById( Long id){
+        Optional<Student> student=studentRepository.findById(id);
+        return student.orElse(null);
+    }
+
+}
