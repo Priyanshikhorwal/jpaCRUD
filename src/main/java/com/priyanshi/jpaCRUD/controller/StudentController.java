@@ -30,4 +30,9 @@ public class StudentController {
         return studentservice.updateStudent(student);
     }
 
+    @DeleteMapping("/delete/{id}")
+    public String deleteStudentById(@PathVariable Long id){
+        return studentservice.deleteStudentById(id);
+    }
+
 }

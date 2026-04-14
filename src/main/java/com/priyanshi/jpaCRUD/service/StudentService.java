@@ -12,4 +12,6 @@ public interface StudentService {
     public Student getStudentById( Long id);
 
     public String updateStudent(Student stu);
+
+    String deleteStudentById(Long id);
 }
