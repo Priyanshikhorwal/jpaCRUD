@@ -31,7 +31,7 @@ public class ServiceImpl implements StudentService{
 
     @Override
     public String updateStudent(Student stu) {
-
+        studentRepository.save(stu);
         return "user updated ";
     }
 
