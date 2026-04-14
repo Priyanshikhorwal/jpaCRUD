@@ -25,8 +25,8 @@ public class StudentController {
         return student;
     }
 
-    @PutMapping
-    public  String updateStudent(@RequestBody Student student){
+    @PutMapping("update/{id}")
+    public  String updateStudent(@PathVariable Long id ,@RequestBody Student student){
         return studentservice.updateStudent(student);
     }
 
