@@ -41,6 +41,10 @@ public class ServiceImpl implements StudentService{
         return student.orElse(null);
     }
 
-
+    @Override
+    public String deleteStudentById( Long id){
+        studentRepository.deleteById(id);
+        return "user deleted ";
+    }
 
 }
