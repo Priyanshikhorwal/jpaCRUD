@@ -1,6 +1,7 @@
 package com.priyanshi.jpaCRUD.service;
 
 import com.priyanshi.jpaCRUD.entity.Student;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -14,4 +15,6 @@ public interface StudentService {
     public String updateStudent(Student stu);
 
     String deleteStudentById(Long id);
+
+    Page<Student> getAllStudents(int page, int size);
 }

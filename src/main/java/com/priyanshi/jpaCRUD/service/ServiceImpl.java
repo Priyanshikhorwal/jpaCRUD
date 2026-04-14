@@ -3,6 +3,7 @@ package com.priyanshi.jpaCRUD.service;
 import com.priyanshi.jpaCRUD.entity.Student;
 import com.priyanshi.jpaCRUD.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -45,6 +46,11 @@ public class ServiceImpl implements StudentService{
     public String deleteStudentById( Long id){
         studentRepository.deleteById(id);
         return "user deleted ";
+    }
+
+    @Override
+    public Page<Student> getAllStudents(int page, int size){
+
     }
 
 }
