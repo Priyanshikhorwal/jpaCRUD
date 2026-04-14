@@ -29,6 +29,13 @@ public class ServiceImpl implements StudentService{
         return status;
     }
 
+    @Override
+    public String updateStudent(Student stu) {
+
+        return "user updated ";
+    }
+
+    @Override
     public Student getStudentById( Long id){
         Optional<Student> student=studentRepository.findById(id);
         return student.orElse(null);

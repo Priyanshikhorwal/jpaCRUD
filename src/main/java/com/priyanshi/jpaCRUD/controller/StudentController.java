@@ -2,6 +2,7 @@ package com.priyanshi.jpaCRUD.controller;
 
 import com.priyanshi.jpaCRUD.entity.Student;
 import com.priyanshi.jpaCRUD.service.ServiceImpl;
+import com.priyanshi.jpaCRUD.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.bind.annotation.*;
@@ -9,18 +10,24 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class StudentController {
 
+
     @Autowired
-    ServiceImpl serviceimpl;
+    StudentService studentservice;
 
     @PostMapping("/add")
     public boolean addStudent(@RequestBody Student student){
-        boolean status=serviceimpl.addStudent(student);
+        boolean status=studentservice.addStudent(student);
         return status;
     }
     @GetMapping("/get/{id}")
     public Student getStudentById(@PathVariable Long id){
-        Student student=serviceimpl.getStudentById(id);
+        Student student=studentservice.getStudentById(id);
         return student;
+    }
+
+    @PutMapping
+    public  String updateStudent(@RequestBody Student student){
+        return studentservice.updateStudent(student);
     }
 
 }

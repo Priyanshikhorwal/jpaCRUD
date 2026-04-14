@@ -1,8 +1,15 @@
 package com.priyanshi.jpaCRUD.service;
 
 import com.priyanshi.jpaCRUD.entity.Student;
+import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
+
 
 public interface StudentService {
 
     public boolean addStudent(Student stu);
+
+    public Student getStudentById( Long id);
+
+    public String updateStudent(Student stu);
 }
