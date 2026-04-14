@@ -34,9 +34,23 @@ public class ServiceImpl implements StudentService{
     }
 
     @Override
-    public String updateStudent(Student stu) {
-        studentRepository.save(stu);
-        return "user updated ";
+    public String updateStudent(Long id, Student stu) {
+        Optional<Student> optional = studentRepository.findById(id);
+
+        if (optional.isPresent()) {
+
+            Student student = optional.get();
+
+            student.setName(stu.getName());
+            student.setContact_no(stu.getContact_no());
+            student.setEmail(stu.getEmail());
+            student.setCgpa(stu.getCgpa());
+
+            studentRepository.save(student);
+
+            return "User updated";
+        }
+        return "User not found";
     }
 
     @Override

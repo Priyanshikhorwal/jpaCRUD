@@ -35,7 +35,7 @@ public class StudentController {
 
     @PutMapping("update/{id}")
     public  String updateStudent(@PathVariable Long id ,@RequestBody Student student){
-        return studentservice.updateStudent(student);
+        return studentservice.updateStudent(id, student);
     }
 
     @DeleteMapping("/delete/{id}")

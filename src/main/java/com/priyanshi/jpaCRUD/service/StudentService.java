@@ -12,7 +12,7 @@ public interface StudentService {
 
     public Student getStudentById( Long id);
 
-    public String updateStudent(Student stu);
+    public String updateStudent(Long id, Student stu);
 
     String deleteStudentById(Long id);
 
